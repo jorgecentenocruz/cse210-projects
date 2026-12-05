@@ -1,5 +1,16 @@
 using System;
 
+/*
+EXCEEDING REQUIREMENTS
+Added a leveling system. The player gains a new level every 1000 points earned.
+
+Level 1: Novice
+Level 2: Disciple
+Level 3: Warrior
+Level 4: Master
+Level 5+: Eternal Champion
+*/
+
 class Program
 {
     static void Main(string[] args)
@@ -44,6 +55,10 @@ class Program
 
                 case 5:
                     manager.RecordEvent();
+                    break;
+
+                case 6:
+                    Console.WriteLine("Goodbye!");
                     break;
             }
 

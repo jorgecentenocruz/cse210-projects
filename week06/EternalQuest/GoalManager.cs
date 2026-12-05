@@ -9,7 +9,23 @@ public class GoalManager
 
     public void DisplayPlayerInfo()
     {
-        Console.WriteLine($"\nYou have {_score} points.\n");
+        int level = (_score / 1000) + 1;
+
+        string title;
+
+        if (level == 1)
+            title = "Novice";
+        else if (level == 2)
+            title = "Disciple";
+        else if (level == 3)
+            title = "Warrior";
+        else if (level == 4)
+            title = "Master";
+        else
+            title = "Eternal Champion";
+
+        Console.WriteLine($"\nYou have {_score} points.");
+        Console.WriteLine($"Level: {level} ({title})\n");
     }
 
     public void CreateGoal()
@@ -56,14 +72,12 @@ public class GoalManager
                 Console.Write(
                     "How many times does this goal need to be accomplished for a bonus? ");
 
-                int target =
-                    int.Parse(Console.ReadLine());
+                int target = int.Parse(Console.ReadLine());
 
                 Console.Write(
                     "What is the bonus for accomplishing it that many times? ");
 
-                int bonus =
-                    int.Parse(Console.ReadLine());
+                int bonus = int.Parse(Console.ReadLine());
 
                 _goals.Add(
                     new ChecklistGoal(
@@ -101,11 +115,9 @@ public class GoalManager
         Console.Write(
             "Which goal did you accomplish? ");
 
-        int index =
-            int.Parse(Console.ReadLine()) - 1;
+        int index = int.Parse(Console.ReadLine()) - 1;
 
-        int earnedPoints =
-            _goals[index].RecordEvent();
+        int earnedPoints = _goals[index].RecordEvent();
 
         _score += earnedPoints;
 
@@ -134,6 +146,8 @@ public class GoalManager
                     goal.GetStringRepresentation());
             }
         }
+
+        Console.WriteLine("Goals saved successfully.");
     }
 
     public void LoadGoals()
@@ -151,22 +165,17 @@ public class GoalManager
 
         _goals.Clear();
 
-        string[] lines =
-            File.ReadAllLines(fileName);
+        string[] lines = File.ReadAllLines(fileName);
 
-        _score =
-            int.Parse(lines[0]);
+        _score = int.Parse(lines[0]);
 
         for (int i = 1; i < lines.Length; i++)
         {
-            string[] typeSplit =
-                lines[i].Split(':');
+            string[] typeSplit = lines[i].Split(':');
 
-            string type =
-                typeSplit[0];
+            string type = typeSplit[0];
 
-            string[] data =
-                typeSplit[1].Split(',');
+            string[] data = typeSplit[1].Split(',');
 
             if (type == "SimpleGoal")
             {
@@ -197,5 +206,7 @@ public class GoalManager
                         int.Parse(data[5])));
             }
         }
+
+        Console.WriteLine("Goals loaded successfully.");
     }
 }
